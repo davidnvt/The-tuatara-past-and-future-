@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IELTS Reading: The tuatara – past and future</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR (giống thanh tiêu đề bài thi IELTS trên máy) ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo {
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: 1px;
+        color: #d4002a;
+    }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard {
+        flex: 1 1 auto;
+        display: flex;
+        min-height: 0;
+    }
+    .reading-panel {
+        width: 50%;
+        overflow-y: auto;
+        padding: 24px 32px 40px;
+        background: #ffffff;
+    }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel {
+        width: 50%;
+        overflow-y: auto;
+        padding: 24px 32px 40px;
+        background: #ffffff;
+    }
+
+    .reading-panel h1 {
+        font-size: 20px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .reading-panel p {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 16px;
+        text-align: left;
+    }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+    .tfng-key { margin: 10px 0 0; border-collapse: collapse; }
+    .tfng-key td { padding: 2px 14px 2px 0; vertical-align: top; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+    .notes-box h4 { font-size: 15px; font-weight: 700; margin-top: 8px; }
+    .notes-box ul { list-style: none; padding-left: 4px; }
+    .notes-box li { display: block; padding-left: 16px; text-indent: -16px; }
+    .notes-box li::before { content: "•"; display: inline-block; width: 16px; text-indent: 0; }
+
+    .gap {
+        display: inline-block;
+        width: 96px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        text-indent: 0;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    .tf-item { margin-bottom: 20px; }
+    .tf-item.active { background: #fbfbf6; }
+    .tf-stmt { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    .tf-stmt b { margin-right: 6px; }
+    .tf-options { display: flex; flex-direction: column; gap: 2px; padding-left: 22px; }
+    .tf-options label {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 15px; cursor: pointer; padding: 3px 6px; width: fit-content;
+    }
+    .tf-options label:hover { background: #f1f2ec; }
+    .tf-options input { width: 16px; height: 16px; accent-color: #000; }
+    .tf-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .tf-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+    .notes-exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .notes-exp-title.show { display: block; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .hl-hint { font-size: 12px; color: #666; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    .passage-sub { text-align: center; font-style: italic; font-size: 15px; margin: -12px 0 20px; color: #333; }
+    .reading-panel p .para-letter { font-weight: 700; margin-right: 8px; }
+    .reading-panel p.bullet { padding-left: 22px; text-indent: -14px; }
+    .notes-box p { margin: 6px 0; line-height: 2.3; }
+    .mc-question { font-size: 15px; line-height: 1.6; margin-bottom: 10px; }
+    .opt-list { margin: 6px 0 0 0; padding-left: 0; list-style: none; }
+    .opt-list li { margin-bottom: 4px; }
+    .tf-options label b { margin-right: 2px; }
+    .list-box { border: 1px solid #000; padding: 10px 18px; margin: 6px 0 16px; width: fit-content; max-width: 100%; line-height: 1.7; font-size: 15px; }
+    .list-box h3 { text-align: center; font-size: 15px; margin-bottom: 4px; }
+    .list-box .li { display: flex; gap: 12px; }
+    .list-box .li b { min-width: 30px; }
+    .sel-item { margin-bottom: 12px; }
+    .sel-row { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.5; }
+    .sel-row > b { min-width: 22px; }
+    .sel-row > span { flex: 0 1 auto; }
+    .sel-row select { font: 14px Arial, Helvetica, sans-serif; height: 28px; min-width: 84px; border: 1px solid #767676; background: #fff; padding: 0 4px; cursor: pointer; }
+    .sel-row select:focus { outline: 2px solid #0b57d0; }
+    .sel-row select.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .sel-row select.wrong { border: 2px solid #d4002a; background: #fdecee; }
+    .sel-row select:disabled { color: #000; opacity: 1; }
+  .dz{display:inline-block;min-width:150px;min-height:28px;padding:3px 10px;margin:2px 3px;border:1px dashed #555;border-radius:3px;text-align:center;vertical-align:middle;cursor:pointer;background:#fff;line-height:1.4}
+  .dz.filled{border-style:solid;background:#f6f6f2}
+  .dz.over{background:#eef4ff;border-color:#1a5fb4}
+  .dz.correct{background:#d8f0dd;border-color:#2e7d32}
+  .dz.wrong{background:#f8d7db;border-color:#c62828}
+  .dn-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .dn-chip{border:1px solid #888;border-radius:3px;padding:5px 10px;background:#fff;cursor:grab;user-select:none}
+  .dn-chip.used{opacity:.35}
+  .dn-chip.picked{outline:2px solid #1a5fb4;background:#eef4ff}
+  .dn-chip.dragging{opacity:.5}
+  .dz{max-width:100%;text-align:left}
+
+    /* ---------- TỪ VỰNG & BẢN DỊCH ---------- */
+    :root { --b1-color: #c99700; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; }
+    .legend { position: sticky; top: -24px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; background: #fff; border-bottom: 1px solid #e0e0e0; padding: 8px 0; margin: -8px 0 16px; font-size: 13px; }
+    .legend .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .legend .dot span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .tr-all { margin-left: auto; font: 13px Arial, Helvetica, sans-serif; background: #fff; border: 1px solid #767676; padding: 3px 10px; cursor: pointer; }
+    .tr-all:hover, .tr-btn:hover { background: #f1f2ec; }
+    .v { cursor: pointer; padding: 0 1px; }
+    .v.b1 { background: rgba(201, 151, 0, 0.10); border-bottom: 2px solid var(--b1-color); }
+    .v.b2 { background: rgba(44, 156, 110, 0.10); border-bottom: 2px solid var(--b2-color); }
+    .v.c1 { background: rgba(212, 92, 140, 0.10); border-bottom: 2px solid var(--c1-color); }
+    .v.c2 { background: rgba(155, 89, 182, 0.10); border-bottom: 2px solid var(--c2-color); }
+    .v:has(mark.hl) { background: transparent; }
+    .dynamic-tooltip { position: fixed; z-index: 10000; pointer-events: none; background: #222; color: #f5f5f5; padding: 10px 14px; width: 300px; max-width: 85vw; font-size: 13px; line-height: 1.5; box-shadow: 0 6px 18px rgba(0,0,0,.3); font-family: Arial, Helvetica, sans-serif; }
+    .dynamic-tooltip b { color: #ffd54f; display: block; margin-bottom: 3px; font-size: 14px; }
+    .dynamic-tooltip i { color: #bbb; font-size: 12px; }
+    .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #b9e6c9; font-size: 12px; }
+    .tr-wrap { margin: -8px 0 18px; }
+    .tr-btn { font: 12px Arial, Helvetica, sans-serif; background: #fff; border: 1px solid #b0b0b0; color: #333; padding: 2px 10px; cursor: pointer; }
+    .tr-text { display: none; margin-top: 6px; padding: 8px 12px; background: #f7f9fc; border-left: 3px solid #0b57d0; font-size: 14px; line-height: 1.65; color: #222; }
+    .tr-wrap.open .tr-text { display: block; }
+    .tr-wrap.open .tr-btn { background: #e8eef9; border-color: #0b57d0; }
+    .vocab-title { font-size: 17px; margin: 28px 0 10px; }
+    .vocab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .vocab-table th { background: #f1f2ec; border: 1px solid #c8c8c8; padding: 8px; text-align: left; }
+    .vocab-table td { border: 1px solid #d8d8d8; padding: 7px 8px; vertical-align: top; }
+    .vocab-table tr:nth-child(even) td { background: #fafafa; }
+    .level-badge { display: inline-block; padding: 1px 6px; font-size: 11px; font-weight: 700; color: #fff; margin-left: 6px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 14</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 3</strong><br>Read the text and answer questions 27–40.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+<h1>The tuatara – past and future</h1>
+        <div class="legend">
+            <span class="dot"><span style="background: var(--b2-color);"></span>B2</span>
+            <span class="dot"><span style="background: var(--c1-color);"></span>C1</span>
+            <span class="dot"><span style="background: var(--c2-color);"></span>C2</span>
+            <button class="tr-all" id="trAll" type="button">🇻🇳 Hiện tất cả bản dịch</button>
+        </div>
+<p>The New Zealand species of lizard, the tuatara, is <span class="v c1" data-word="firmly embedded">firmly embedded</span> in the national <span class="v c1" data-word="psyche">psyche</span>: an <span class="v b2" data-word="icon">icon</span> for today which dates from the age of dinosaurs; an ancient <span class="v b2" data-word="reptile">reptile</span> <span class="v c1" data-word="commemorate">commemorated</span> on the back of the five cent coin. New Zealanders feel an <span class="v c1" data-word="affinity">affinity</span> with the tuatara, and accept that active <span class="v b2" data-word="conservation management">conservation management</span> is required to ensure it will be among the <span class="v c1" data-word="legacy">legacies</span> left to future generations.</p>
+<div class="tr-wrap"><button class="tr-btn" type="button">🇻🇳 Dịch đoạn 1</button><div class="tr-text">Loài bò sát tuatara của New Zealand đã ăn sâu vào tâm thức dân tộc: một biểu tượng của ngày nay có nguồn gốc từ thời khủng long; một loài bò sát cổ đại được khắc trên mặt sau đồng xu 5 xu. Người New Zealand cảm thấy gắn bó với tuatara, và chấp nhận rằng cần có công tác quản lý bảo tồn tích cực để bảo đảm loài này sẽ nằm trong số những di sản được để lại cho các thế hệ tương lai.</div></div>
+<p>When European explorers reached New Zealand in 1769 they found two large islands, which together they called the 'mainland', and many tiny <span class="v b2" data-word="offshore">offshore</span> islands around the coast. The <span class="v c1" data-word="naturalist">naturalists</span> who came with the explorers <span class="v c1" data-word="disregard">disregarded</span> the tuatara, though it is <span class="v c1" data-word="improbable">improbable</span> none were seen. Only several decades later did a tuatara <span class="v c1" data-word="specimen">specimen</span> reach the British Museum, where it was eventually <span class="v b2" data-word="classify">classified</span> as just another type of lizard.</p>
+<div class="tr-wrap"><button class="tr-btn" type="button">🇻🇳 Dịch đoạn 2</button><div class="tr-text">Khi các nhà thám hiểm châu Âu đến New Zealand vào năm 1769, họ thấy hai hòn đảo lớn, mà họ gọi chung là "đất liền" (mainland), cùng nhiều đảo nhỏ ngoài khơi quanh bờ biển. Các nhà tự nhiên học đi cùng đoàn thám hiểm đã phớt lờ tuatara, dù khó có chuyện họ không hề nhìn thấy con nào. Mãi vài thập kỷ sau, một mẫu vật tuatara mới đến được Bảo tàng Anh, và cuối cùng nó chỉ được xếp vào loại một giống thằn lằn bình thường.</div></div>
+<p>One of the first scientists who realised that aspects of tuatara <span class="v c1" data-word="anatomy">anatomy</span> were <span class="v b2" data-word="odd">odd</span>—unchanged for tens of millions of years—was Albert Gunther in 1876. Gunther believed the tuatara was one of the most valuable objects in <span class="v c1" data-word="zoological">zoological</span> anatomical collections, and also noted, <span class="v c1" data-word="in passing">in passing</span>, the reptile was likely to become <span class="v b2" data-word="extinct">extinct</span>. From today's perspective, it is <span class="v b2" data-word="striking">striking</span> that Gunther expressed no concern about the probable <span class="v c2" data-word="demise">demise</span> of the tuatara. He and his <span class="v c1" data-word="contemporary">contemporaries</span> were products of their age, strongly influenced by Charles Darwin's theory, which had only recently been published. Their views were something like this: Extinction is a natural process. It is sad that species disappear, but that is part of nature.</p>
+<div class="tr-wrap"><button class="tr-btn" type="button">🇻🇳 Dịch đoạn 3</button><div class="tr-text">Một trong những nhà khoa học đầu tiên nhận ra rằng một số đặc điểm cơ thể của tuatara rất khác thường (không hề thay đổi suốt hàng chục triệu năm) là Albert Gunther, vào năm 1876. Gunther tin rằng tuatara là một trong những hiện vật quý giá nhất trong các bộ sưu tập giải phẫu động vật, và cũng tiện thể ghi nhận rằng loài bò sát này nhiều khả năng sẽ tuyệt chủng. Nhìn từ góc độ ngày nay, điều đáng chú ý là Gunther không hề tỏ ra lo lắng về sự diệt vong gần như chắc chắn của tuatara. Ông và những người cùng thời là sản phẩm của thời đại họ, chịu ảnh hưởng mạnh mẽ của thuyết Darwin, vốn mới được công bố. Quan điểm của họ đại loại như sau: Tuyệt chủng là một quá trình tự nhiên. Thật buồn khi các loài biến mất, nhưng đó là một phần của tự nhiên.</div></div>
+<p>There is a second important aspect of Gunther's work. He recorded, correctly, that some of the mammals introduced by Europeans were <span class="v b2" data-word="predator">predators</span> of the tuatara—particularly rats. But what he did not realise was that New Zealand has two species of rat, both introduced, both with an <span class="v b2" data-word="appetite">appetite</span> for tuatara: the ship's rat came with European explorers and <span class="v b2" data-word="settler">settlers</span>, but the kiore rat had already been in the country for hundreds of years, brought by Polynesians from the Pacific Islands. Gunther failed to recognise the <span class="v c1" data-word="distinction">distinction</span>, believing all rats to be a <span class="v b2" data-word="relatively">relatively</span> recent introduction.</p>
+<div class="tr-wrap"><button class="tr-btn" type="button">🇻🇳 Dịch đoạn 4</button><div class="tr-text">Công trình của Gunther còn một khía cạnh quan trọng thứ hai. Ông đã ghi nhận, một cách chính xác, rằng một số loài động vật có vú do người châu Âu mang đến là kẻ săn mồi của tuatara, đặc biệt là chuột. Nhưng điều ông không nhận ra là New Zealand có hai loài chuột, cả hai đều được du nhập, và cả hai đều thích ăn tuatara: chuột tàu đến cùng các nhà thám hiểm và người định cư châu Âu, nhưng chuột kiore thì đã có mặt ở đất nước này hàng trăm năm trước, do người Polynesia mang đến từ các đảo Thái Bình Dương. Gunther đã không nhận ra sự khác biệt này, vì tin rằng mọi loài chuột đều mới được du nhập tương đối gần đây.</div></div>
+<p>Little further research was conducted until Ian Crook of the NZ Wildlife Service published his findings in 1973, which can be summarised as follows. Tuatara <span class="v c1" data-word="thrive">thrive</span> on offshore islands with no rats. Tuatara never survived on islands with ship's rats. On a few islands, small and <span class="v b2" data-word="decline">declining</span> populations of tuatara occur with the kiore. This should not be seen, however, as evidence that tuatara and kiore can <span class="v c1" data-word="coexist">coexist</span>. Rather, Crook proposed, kiore probably only arrived recently on such islands, and thus the small populations represent extinctions in progress.</p>
+<div class="tr-wrap"><button class="tr-btn" type="button">🇻🇳 Dịch đoạn 5</button><div class="tr-text">Hầu như không có thêm nghiên cứu nào cho đến khi Ian Crook thuộc Cơ quan Động vật Hoang dã New Zealand công bố phát hiện của mình vào năm 1973, có thể tóm tắt như sau. Tuatara phát triển mạnh trên các đảo ngoài khơi không có chuột. Tuatara chưa bao giờ sống sót được trên những đảo có chuột tàu. Trên một vài đảo, có những quần thể tuatara nhỏ và đang suy giảm sống cùng chuột kiore. Tuy nhiên, điều này không nên được coi là bằng chứng cho thấy tuatara và kiore có thể chung sống. Thay vào đó, Crook cho rằng chuột kiore có lẽ chỉ mới đến những đảo đó gần đây, và vì thế các quần thể nhỏ kia là những cuộc tuyệt chủng đang diễn ra.</div></div>
+<p>Throughout the 1990s, Richard Holdaway and his colleagues at Victoria University in Wellington <span class="v b2" data-word="document">documented</span> the surprising discovery that kiore probably arrived about 1800 years ago, although the human population of New Zealand is thought to be no older than 800 years. How is this possible? <span class="v c1" data-word="presumably">Presumably</span>, Holdaway argued, the kiore were brought by Polynesian explorers who visited the country but did not <span class="v b2" data-word="settle">settle</span>. Thereafter, the rats were agents of ecological warfare, <span class="v c1" data-word="exterminate">exterminating</span> perhaps 1000-3000 species. Thus, tuatara and many other species were already rare or extinct when <span class="v b2" data-word="permanent">permanent</span> human <span class="v b2" data-word="inhabitant">inhabitants</span>—the Maori—arrived around 1300. This <span class="v c1" data-word="hypothesis">hypothesis</span> is still being debated, but the evidence continues to <span class="v c1" data-word="accumulate">accumulate</span> in its <span class="v b2" data-word="in favour of">favour</span>.</p>
+<div class="tr-wrap"><button class="tr-btn" type="button">🇻🇳 Dịch đoạn 6</button><div class="tr-text">Trong suốt thập niên 1990, Richard Holdaway và các đồng nghiệp tại Đại học Victoria ở Wellington đã ghi nhận một phát hiện đáng ngạc nhiên: chuột kiore có lẽ đã đến khoảng 1800 năm trước, trong khi người ta cho rằng con người mới sống ở New Zealand không quá 800 năm. Làm sao điều này có thể xảy ra? Holdaway lập luận rằng có lẽ chuột kiore được mang đến bởi những nhà thám hiểm Polynesia đã ghé thăm đất nước này nhưng không định cư. Từ đó trở đi, lũ chuột trở thành tác nhân của một cuộc chiến sinh thái, tiêu diệt có lẽ khoảng 1000–3000 loài. Vì vậy, tuatara và nhiều loài khác đã trở nên hiếm hoặc tuyệt chủng khi những cư dân lâu dài (người Maori) đến vào khoảng năm 1300. Giả thuyết này vẫn đang được tranh luận, nhưng bằng chứng ủng hộ nó tiếp tục tích lũy.</div></div>
+<p>Conservation practice has changed dramatically since Crook's findings were published in 1973. <span class="v c1" data-word="eradication">Eradication</span> of rats from any given environment was believed to be <span class="v b2" data-word="virtually">virtually</span> impossible until about 1980, but since then has become <span class="v b2" data-word="routine">routine</span>. <span class="v b2" data-word="enormous">Enormous</span> conservation benefits are <span class="v c2" data-word="accrue">accruing</span> as newly rat-free offshore islands are providing <span class="v c1" data-word="sanctuary">sanctuaries</span> for the country's rarest species. In 1995, for example, Nicola Nelson of the Department of Conservation established 68 tuatara on Ti Island. Since then, four more populations of tuatara have been established elsewhere under similar conditions. Today, numbers of tuatara are still a <span class="v c1" data-word="fraction">fraction</span> of what they once were, but for the first time in 1800 years the <span class="v b2" data-word="decline">decline</span> has been <span class="v b2" data-word="reverse">reversed</span>.</p>
+<div class="tr-wrap"><button class="tr-btn" type="button">🇻🇳 Dịch đoạn 7</button><div class="tr-text">Công tác bảo tồn đã thay đổi mạnh mẽ kể từ khi phát hiện của Crook được công bố năm 1973. Việc diệt trừ hoàn toàn chuột khỏi bất kỳ môi trường nào từng được cho là gần như không thể cho đến khoảng năm 1980, nhưng từ đó đến nay đã trở thành việc làm thường lệ. Những lợi ích bảo tồn to lớn đang dần tích tụ khi các đảo ngoài khơi mới được làm sạch chuột trở thành nơi trú ẩn cho những loài hiếm nhất của đất nước. Chẳng hạn, năm 1995, Nicola Nelson của Bộ Bảo tồn đã đưa 68 con tuatara đến sống trên đảo Ti. Kể từ đó, thêm bốn quần thể tuatara nữa đã được thiết lập ở những nơi khác với điều kiện tương tự. Ngày nay, số lượng tuatara vẫn chỉ bằng một phần nhỏ so với trước kia, nhưng lần đầu tiên sau 1800 năm, đà suy giảm đã bị đảo ngược.</div></div>
+<p>While the recovery of rare species is itself a good thing, the truly significant outcome of this research is that it <span class="v c1" data-word="liberate">liberates</span> the imagination. If we can remove predatory introduced mammals from islands, why not from the mainland too? Perhaps the questions we ask should demonstrate even more <span class="v c1" data-word="visionary">visionary</span> ambition. Can <span class="v c1" data-word="non-mammalian">non-mammalian</span> <span class="v b2" data-word="pest">pests</span> also be removed from the mainland? Our rivers, for example, are full of <span class="v c2" data-word="surrogate">surrogate</span> rats, in the form of introduced species of fish called <span class="v b2" data-word="trout">trout</span>. Some day more people will understand that trout have replaced a whole native <span class="v c1" data-word="fauna">fauna</span> in our waterways, just as rats replaced tuatara on the mainland. Will such knowledge lead to the creation of mainland <span class="v c1" data-word="aquatic">aquatic</span> islands where we can once again establish those species of <span class="v c1" data-word="indigenous">indigenous</span> fish that used to live in our rivers? Similarly, can bellbirds and tuis replace birds like starlings and mynahs?</p>
+<div class="tr-wrap"><button class="tr-btn" type="button">🇻🇳 Dịch đoạn 8</button><div class="tr-text">Dù bản thân việc phục hồi các loài quý hiếm đã là điều tốt, kết quả thực sự quan trọng của nghiên cứu này là nó giải phóng trí tưởng tượng. Nếu chúng ta có thể loại bỏ các loài thú săn mồi du nhập khỏi các đảo, tại sao không loại bỏ chúng khỏi đất liền? Có lẽ những câu hỏi chúng ta đặt ra nên thể hiện tham vọng có tầm nhìn xa hơn nữa. Liệu những loài gây hại không phải thú có vú cũng có thể bị loại bỏ khỏi đất liền? Chẳng hạn, sông ngòi của chúng ta đầy những "con chuột thay thế" dưới dạng các loài cá du nhập gọi là cá hồi (trout). Một ngày nào đó, sẽ có nhiều người hiểu rằng cá hồi đã thay thế toàn bộ hệ động vật bản địa trong sông suối của chúng ta, giống như chuột đã thay thế tuatara trên đất liền. Liệu hiểu biết đó có dẫn tới việc tạo ra những "hòn đảo dưới nước" trên đất liền, nơi chúng ta có thể một lần nữa đưa trở lại những loài cá bản địa từng sống trong sông của mình? Tương tự, liệu chim bellbird và tui có thể thay thế những loài chim như sáo đá và sáo nâu (mynah)?</div></div>
+<p>The answers to such questions are uncertain, and opposing sides will <span class="v c1" data-word="doubtless">doubtless</span> be <span class="v c1" data-word="fiercely">fiercely</span> debated. But the role of scientific knowledge in <span class="v c1" data-word="illuminate">illuminating</span> the past will be crucial. Just as we now no longer <span class="v b2" data-word="tolerate">tolerate</span> extinction, in the future we may no longer accept a mainland <span class="v c1" data-word="devoid of">devoid of</span> the biological <span class="v b2" data-word="wonder">wonders</span> of our past such as tuatara. Conservation is thus not primarily about the past but about imagining and then creating the future we wish for our children and ourselves. For 80 million years until humans arrived, tuatara occurred throughout New Zealand—might they do so again?</p>
+<div class="tr-wrap"><button class="tr-btn" type="button">🇻🇳 Dịch đoạn 9</button><div class="tr-text">Câu trả lời cho những câu hỏi như vậy còn chưa chắc chắn, và hẳn là các phe đối lập sẽ tranh luận gay gắt. Nhưng vai trò của tri thức khoa học trong việc làm sáng tỏ quá khứ sẽ là then chốt. Giống như giờ đây chúng ta không còn chấp nhận sự tuyệt chủng, trong tương lai có thể chúng ta sẽ không còn chấp nhận một vùng đất liền không còn những kỳ quan sinh học của quá khứ như tuatara. Vì vậy, bảo tồn chủ yếu không phải là chuyện quá khứ mà là việc hình dung rồi tạo dựng tương lai mà chúng ta mong muốn cho con cái và cho chính mình. Trong 80 triệu năm cho tới khi con người xuất hiện, tuatara đã sống khắp New Zealand. Liệu chúng có thể làm được như vậy một lần nữa?</div></div>
+        <h2 class="vocab-title">Vocabulary</h2>
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>Word</th><th>IPA</th><th>Meaning</th><th>Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 3</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    const YN = ['YES', 'NO', 'NOT GIVEN'].map(v => ({ v, label: v }));
+    const mcOpts = o => Object.entries(o).map(([v, t]) => ({ v, label: `<b>${v}</b>&nbsp; ${t}` }));
+    const ENDS = { A: `natural evolution`, B: `imagination`, C: `indigenous plants`, D: `trout`, E: `pollution`, F: `possibility`, G: `native fish`, H: `extinction` };
+    const TEST = {
+        part: 3,
+        answers: { 27: `C`, 28: `B`, 29: `B`, 30: `D`, 31: `D`,
+            32: `YES`, 33: `YES`, 34: `NOT GIVEN`, 35: `NO`,
+            36: `B`, 37: `G`, 38: `D`, 39: `F`, 40: `H` },
+        blocks: [
+            {
+                type: 'radio', title: `Questions 27–31`,
+                instr: `<p>Choose the correct letter, <b>A, B, C</b> or <b>D</b>.</p><p>Write the correct letter in boxes 27–31 on your answer sheet.</p>`,
+                items: [
+                    { n: 27, text: `What are we told about the Europeans who arrived in 1769?`, options: mcOpts({ A: `They thought there was only one large island.`, B: `They had not come to study natural history.`, C: `They had no interest in the tuatara.`, D: `They sent a tuatara to the British Museum.` }) },
+                    { n: 28, text: `What does the writer say about Albert Gunther in paragraph 3?`, options: mcOpts({ A: `He believed the tuatara could fetch a high price.`, B: `He was typical of his generation of scientists.`, C: `He disagreed with Charles Darwin's theory.`, D: `He wanted to stop the tuatara becoming extinct.` }) },
+                    { n: 29, text: `What did Albert Gunther think about the rats in New Zealand?`, options: mcOpts({ A: `They did not eat the tuatara.`, B: `There was one species of rat.`, C: `There had always been rats in New Zealand.`, D: `They were killed by Polynesians.` }) },
+                    { n: 30, text: `What did Ian Crook conclude from his research?`, options: mcOpts({ A: `Tuatara are safe on small islands.`, B: `Ship's rats kill more tuatara than kiore.`, C: `Kiore cannot swim to offshore islands.`, D: `Rats and tuatara cannot live together.` }) },
+                    { n: 31, text: `What were the findings of Richard Holdaway's research?`, options: mcOpts({ A: `Maori settled more recently than previously thought.`, B: `The first Polynesian explorers formed permanent settlements.`, C: `Ship's rats are the oldest rat species in the country.`, D: `Rats caused extinctions before any humans settled.` }) }
+                ]
+            },
+            {
+                type: 'radio', title: `Questions 32–35`, options: YN,
+                instr: `<p>Do the following statements agree with the claims of the writer in Reading Passage 3?</p><p>In boxes 32–35 on your answer sheet, write</p>
+                    <table class="tfng-key"><tr><td><b>YES</b></td><td>if the statement agrees with the claims of the writer</td></tr><tr><td><b>NO</b></td><td>if the statement contradicts the claims of the writer</td></tr><tr><td><b>NOT GIVEN</b></td><td>if it is impossible to say what the writer thinks about this</td></tr></table>`,
+                items: [
+                    { n: 32, text: `The available research supports Holdaway's theory but it has not been proved.` },
+                    { n: 33, text: `Nowadays, it is possible to totally destroy a population of rats on a small island.` },
+                    { n: 34, text: `Crook was the first person to recognize the potential of offshore islands as sanctuaries.` },
+                    { n: 35, text: `Tuatara numbers are continuing to fall.` }
+                ]
+            },
+            {
+                type: 'dragnotes', title: `Questions 36–40`, gaps: [36, 37, 38, 39, 40],
+                options: Object.entries(ENDS).map(([v, label]) => ({ v, label })), labels: ENDS,
+                instr: `<p>Complete the summary using the list of words, <b>A–H</b>, below.</p><p>Write the correct letter, <b>A–H</b>, in boxes 36–40 on your answer sheet.</p>`,
+                html: `<h3>What conclusions can we draw?</h3>
+<p>The most important result of the tuatara research is that it frees our {{36}}. Should we now go further and consider reintroducing {{37}} to our mainland rivers? For example, there are many similarities between rats and {{38}}. Perhaps our children will come to believe in the {{39}} of restoring lost species to the mainland, in the same way that our generation refuses to accept {{40}}.</p>`
+            }
+        ],
+        exp: {
+            27: { kw: `Europeans who arrived in <b>1769</b>`, loc: `Đoạn 2, câu 1 và câu 2`,
+                quote: `When European explorers reached New Zealand in 1769 they found two large islands, which together they called the 'mainland'… <b>The naturalists who came with the explorers disregarded the tuatara</b>, though it is improbable none were seen.`,
+                vi: `Mốc năm 1769 giúp định vị ngay đoạn 2. Câu then chốt là "The naturalists ... <b>disregarded</b> the tuatara". "Disregard" nghĩa là phớt lờ, không để tâm, tức "had no interest in" (không quan tâm). Vế sau "though it is improbable none were seen" (khó có chuyện không ai nhìn thấy con nào) càng cho thấy họ có thấy nhưng không để ý. Đáp án: <b>C</b>.`,
+                opts: {
+                    A: `Sai. Họ thấy <b>hai</b> hòn đảo lớn ("two large islands"), chỉ là gọi chung là "mainland". Bẫy ở chỗ "mainland" là danh từ số ít.`,
+                    B: `Sai. Đoàn có các nhà tự nhiên học đi cùng ("The naturalists who came with the explorers"), nên không thể nói họ không đến để nghiên cứu tự nhiên.`,
+                    C: `Đúng. "disregarded the tuatara" = không quan tâm tới tuatara.`,
+                    D: `Sai. Mẫu vật đến Bảo tàng Anh "several decades later" (vài thập kỷ sau), và bài không nói chính nhóm năm 1769 gửi đi.`
+                },
+                tip: `Với câu hỏi có mốc thời gian (1769), hãy dùng con số để định vị, rồi đọc kỹ 2–3 câu quanh đó. Đáp án thường là một từ được diễn đạt lại (disregarded → no interest).` },
+            28: { kw: `Albert Gunther in <b>paragraph 3</b>`, loc: `Đoạn 3, câu 3 và câu 4`,
+                quote: `From today's perspective, it is striking that Gunther expressed no concern about the probable demise of the tuatara. <b>He and his contemporaries were products of their age</b>, strongly influenced by Charles Darwin's theory… Their views were something like this: Extinction is a natural process.`,
+                vi: `"contemporaries" là những người cùng thời. "products of their age" (sản phẩm của thời đại mình) nghĩa là suy nghĩ của họ do thời đại quyết định, ai cũng nghĩ giống nhau. Vậy Gunther suy nghĩ giống các nhà khoa học cùng thế hệ, tức "typical of his generation of scientists". Đáp án: <b>B</b>.`,
+                opts: {
+                    A: `Sai. "one of the most valuable objects in zoological anatomical collections" nói về giá trị <b>khoa học</b> của mẫu vật, không phải giá bán. Đây là bẫy từ "valuable".`,
+                    B: `Đúng. "He and his contemporaries were products of their age".`,
+                    C: `Sai. Ông "strongly influenced by Charles Darwin's theory" (chịu ảnh hưởng mạnh của thuyết Darwin), tức là đồng tình, không phản đối.`,
+                    D: `Sai. Bài nói ngược lại: "expressed no concern about the probable demise" (không hề lo lắng về việc tuatara có thể tuyệt chủng).`
+                },
+                tip: `Khi đề nêu rõ "in paragraph 3", hãy đọc cả đoạn và tìm câu nhận xét của tác giả về nhân vật. Ở đây là câu "products of their age".` },
+            29: { kw: `Gunther, <b>rats</b> in New Zealand`, loc: `Đoạn 4, câu 2 đến câu cuối`,
+                quote: `He recorded, correctly, that some of the mammals introduced by Europeans were predators of the tuatara—particularly rats. But <b>what he did not realise was that New Zealand has two species of rat</b>… <b>Gunther failed to recognise the distinction, believing all rats to be a relatively recent introduction</b>.`,
+                vi: `New Zealand thực ra có <b>hai</b> loài chuột (chuột tàu và chuột kiore), nhưng Gunther không nhận ra sự khác biệt ("failed to recognise the distinction") và coi tất cả chuột là một nhóm du nhập gần đây. Tức là ông nghĩ chỉ có <b>một</b> loài chuột. Đáp án: <b>B</b>.`,
+                opts: {
+                    A: `Sai. Ông ghi nhận đúng rằng chuột là kẻ săn mồi của tuatara ("predators of the tuatara—particularly rats").`,
+                    B: `Đúng. Không phân biệt hai loài, tức nghĩ chỉ có một loài.`,
+                    C: `Sai. Ông nghĩ ngược lại: tất cả chuột là "a relatively recent introduction" (mới du nhập gần đây).`,
+                    D: `Sai. Người Polynesia <b>mang</b> chuột kiore tới ("brought by Polynesians"), bài không nói họ giết chuột.`
+                },
+                tip: `Câu hỏi về suy nghĩ <b>sai</b> của một nhân vật thường dựa vào cụm "did not realise" / "failed to recognise". Hãy tìm điều nhân vật không biết, rồi suy ra điều họ tin.` },
+            30: { kw: `Ian Crook, <b>conclude</b>`, loc: `Đoạn 5 (cả đoạn)`,
+                quote: `Tuatara thrive on offshore islands with no rats. <b>Tuatara never survived on islands with ship's rats.</b> On a few islands, small and declining populations of tuatara occur with the kiore. <b>This should not be seen, however, as evidence that tuatara and kiore can coexist.</b> … the small populations represent <b>extinctions in progress</b>.`,
+                vi: `Crook đưa ra ba ý:<br>(1) đảo không có chuột thì tuatara phát triển mạnh;<br>(2) đảo có chuột tàu thì tuatara không bao giờ sống sót;<br>(3) đảo có chuột kiore thì tuatara chỉ còn quần thể nhỏ, đang giảm, tức là đang dần tuyệt chủng, nên <b>không</b> thể coi là chung sống ("coexist").<br>Kết luận chung: không loài chuột nào sống chung lâu dài với tuatara được, tức "Rats and tuatara cannot live together". Đáp án: <b>D</b>.`,
+                opts: {
+                    A: `Sai. Điều kiện để tuatara an toàn là đảo <b>không có chuột</b>, không phải đảo nhỏ. Bài không nói gì về kích thước đảo.`,
+                    B: `Sai. Bài không so sánh chuột tàu và chuột kiore giết bao nhiêu tuatara. Đáp án này đánh vào từ "ship's rats" quen mắt.`,
+                    C: `Sai. Bài nói chuột kiore "probably only arrived recently on such islands", tức là chúng <b>có</b> tới được các đảo.`,
+                    D: `Đúng. Tổng hợp ba ý trên: không có loài chuột nào chung sống được với tuatara.`
+                },
+                tip: `"Conclude" yêu cầu tổng hợp cả đoạn, không chỉ một câu. Từ "however" báo hiệu tác giả bác bỏ một cách hiểu sai (rằng tuatara và kiore có thể chung sống).` },
+            31: { kw: `Richard Holdaway, <b>findings</b>`, loc: `Đoạn 6 (cả đoạn)`,
+                quote: `…kiore probably arrived about <b>1800 years ago</b>, although the human population of New Zealand is thought to be no older than <b>800 years</b>… the kiore were brought by Polynesian explorers who visited the country but did not settle. Thereafter, the rats were agents of ecological warfare… Thus, <b>tuatara and many other species were already rare or extinct when permanent human inhabitants—the Maori—arrived</b> around 1300.`,
+                vi: `Chuột kiore có mặt từ khoảng 1800 năm trước, còn con người chỉ định cư khoảng 800 năm. Trong khoảng một nghìn năm ở giữa, chuột đã tiêu diệt 1000–3000 loài, nên khi người Maori tới định cư thì tuatara và nhiều loài khác đã hiếm hoặc tuyệt chủng. Vậy chuột gây tuyệt chủng trước khi có người định cư, tức "Rats caused extinctions before any humans settled". Đáp án: <b>D</b>.`,
+                opts: {
+                    A: `Sai. Bài nêu người Maori đến khoảng năm 1300, nhưng không so sánh với một ước tính nào trước đó. Bẫy ở chữ "more recently".`,
+                    B: `Sai. Bài nói ngược lại: các nhà thám hiểm Polynesia "visited the country but did not settle" (ghé qua nhưng không định cư).`,
+                    C: `Sai. Loài chuột cổ nhất là kiore (1800 năm), không phải chuột tàu (đến cùng người châu Âu).`,
+                    D: `Đúng. "already rare or extinct when permanent human inhabitants ... arrived".`
+                },
+                tip: `Hai con số 1800 và 800 là chìa khóa. Hãy so sánh chúng để thấy chuột có mặt trước con người rất lâu.` },
+            32: { kw: `available research <b>supports</b> Holdaway's theory but it has <b>not been proved</b>`, loc: `Đoạn 6, câu cuối`,
+                quote: `<b>This hypothesis is still being debated, but the evidence continues to accumulate in its favour</b>.`,
+                vi: `Câu hỏi có hai vế, cả hai đều phải đúng:<br>(1) "has not been proved" (chưa được chứng minh) = "is still being debated" (vẫn đang được tranh luận); từ "hypothesis" (giả thuyết) cũng cho thấy nó chưa được xác nhận;<br>(2) "research supports" = "the evidence continues to accumulate in its favour" (bằng chứng ủng hộ nó ngày càng nhiều).<br>Cả hai vế đều khớp. Đáp án: <b>YES</b>.`,
+                tip: `Với câu hỏi có cấu trúc "A but B", phải kiểm tra cả hai vế. Ở đây bài cũng dùng "but" để nối hai ý, khớp hoàn toàn với đề.` },
+            33: { kw: `<b>Nowadays</b>, possible to <b>totally destroy</b> a population of rats on a small island`, loc: `Đoạn 7, câu 2 và câu 3`,
+                quote: `<b>Eradication of rats</b> from any given environment was believed to be virtually impossible until about 1980, but <b>since then has become routine</b>. Enormous conservation benefits are accruing as <b>newly rat-free offshore islands</b> are providing sanctuaries…`,
+                vi: `"totally destroy" (tiêu diệt hoàn toàn) = "eradication" (diệt trừ tận gốc). "Nowadays it is possible" ứng với "since then has become routine" (từ năm 1980 đến nay đã thành việc làm thường xuyên). "small island" ứng với "newly rat-free offshore islands" (các đảo ngoài khơi mới được làm sạch chuột). Đáp án: <b>YES</b>.`,
+                tip: `Đừng dừng ở vế "virtually impossible": đó là tình hình <b>trước</b> năm 1980. Từ "but" chuyển sang tình hình hiện nay.` },
+            34: { kw: `Crook was <b>the first person</b> to recognise the potential of offshore islands as sanctuaries`, loc: `Đoạn 5 và đoạn 7`,
+                quote: `(Đoạn 5) <b>Tuatara thrive on offshore islands with no rats.</b><br>(Đoạn 7) Enormous conservation benefits are accruing as newly rat-free offshore islands are <b>providing sanctuaries</b> for the country's rarest species.`,
+                vi: `Bài có nói Crook nhận thấy tuatara phát triển tốt trên đảo không có chuột, và có nói sau này các đảo ngoài khơi trở thành nơi trú ẩn cho các loài quý hiếm. Nhưng bài <b>không hề</b> nói ai là người đầu tiên nhận ra tiềm năng làm nơi trú ẩn của các đảo, cũng không nói Crook đề xuất dùng đảo để bảo tồn. Đáp án: <b>NOT GIVEN</b>.`,
+                tip: `Bẫy "the first": trong YES/NO/NOT GIVEN, những từ như "the first", "the only", "the most" cần thông tin rõ ràng trong bài. Không có thì chọn NOT GIVEN, đừng tự suy luận.` },
+            35: { kw: `Tuatara numbers are <b>continuing to fall</b>`, loc: `Đoạn 7, câu cuối`,
+                quote: `Today, numbers of tuatara are still a fraction of what they once were, but <b>for the first time in 1800 years the decline has been reversed</b>.`,
+                vi: `"the decline has been reversed" (đà suy giảm đã bị đảo ngược) nghĩa là số lượng tuatara đang <b>tăng</b>, trái ngược với "continuing to fall" (tiếp tục giảm). Đáp án: <b>NO</b>.`,
+                tip: `Đừng để vế đầu ("still a fraction of what they once were": vẫn ít hơn nhiều so với trước) đánh lừa. Số lượng ít không có nghĩa là đang giảm. Ý chính nằm sau chữ "but".` },
+            36: { kw: `the most important result of the tuatara research is that it <b>frees</b> our ___`, loc: `Đoạn 8, câu 1`,
+                quote: `While the recovery of rare species is itself a good thing, <b>the truly significant outcome</b> of this research is that it <b>liberates the imagination</b>.`,
+                vi: `"the most important result" = "the truly significant outcome". "frees" = "liberates" (giải phóng). Thứ được giải phóng là "the imagination" (trí tưởng tượng). Đáp án: <b>B</b> (imagination).`,
+                opts: {
+                    B: `Đúng: "liberates the imagination".`,
+                    F: `Chưa đúng ở câu này: "possibility" nghe hợp nghĩa ("frees our possibility"), nhưng không khớp với bài và không đúng cách dùng từ.`
+                },
+                tip: `Trong dạng tóm tắt chọn từ, hãy tìm động từ đồng nghĩa trong bài (frees = liberates), rồi lấy đúng tân ngữ đi sau nó.` },
+            37: { kw: `consider <b>reintroducing</b> ___ to our <b>mainland rivers</b>`, loc: `Đoạn 8, câu 7`,
+                quote: `Will such knowledge lead to the creation of mainland aquatic islands where we can <b>once again establish</b> those species of <b>indigenous fish</b> that used to live in our rivers?`,
+                vi: `"reintroducing" (đưa trở lại) = "once again establish" (thiết lập lại một lần nữa). "mainland rivers" = "mainland aquatic islands ... our rivers". Thứ được đưa trở lại là "indigenous fish" (cá bản địa), tức "native fish". Đáp án: <b>G</b>.`,
+                opts: {
+                    G: `Đúng: indigenous fish = native fish.`,
+                    C: `Bẫy: "indigenous plants" có chữ "indigenous", nhưng bài nói về <b>cá</b> trong sông, không phải thực vật.`,
+                    D: `Bẫy: "trout" cũng xuất hiện trong đoạn này, nhưng cá hồi là loài <b>du nhập</b> cần loại bỏ, không phải loài cần đưa trở lại.`
+                },
+                tip: `"indigenous" = "native" (bản địa). Đây là cặp đồng nghĩa rất hay gặp trong IELTS.` },
+            38: { kw: `there are many <b>similarities</b> between rats and ___`, loc: `Đoạn 8, câu 5 và câu 6`,
+                quote: `Our rivers, for example, are full of <b>surrogate rats</b>, in the form of introduced species of fish called <b>trout</b>. Some day more people will understand that trout have replaced a whole native fauna in our waterways, <b>just as rats replaced tuatara</b> on the mainland.`,
+                vi: `Tác giả gọi cá hồi là "surrogate rats" ("chuột thay thế"), vì cá hồi cũng là loài du nhập và đã thay thế hệ động vật bản địa dưới sông, giống hệt cách chuột thay thế tuatara trên đất liền ("just as"). Đó chính là "similarities between rats and trout". Đáp án: <b>D</b>.`,
+                tip: `Các cụm so sánh như "just as", "surrogate", "in the same way" là dấu hiệu cho dạng câu hỏi về sự giống nhau ("similarities").` },
+            39: { kw: `children will come to <b>believe in the ___</b> of restoring lost species to the mainland`, loc: `Đoạn 9, câu 3 đến câu cuối`,
+                quote: `…in the future we <b>may no longer accept a mainland devoid of the biological wonders of our past</b> such as tuatara. Conservation is thus… about <b>imagining and then creating the future</b>… For 80 million years until humans arrived, tuatara occurred throughout New Zealand—<b>might they do so again?</b>`,
+                vi: `Tác giả gợi ý thế hệ tương lai sẽ không chấp nhận một đất liền vắng bóng các loài như tuatara, và đặt câu hỏi liệu tuatara có thể lại sống khắp New Zealand ("might they do so again?"). Tức là việc đưa các loài đã mất trở lại đất liền là <b>có thể</b> làm được. Cấu trúc "believe in the possibility of doing something" (tin vào khả năng làm được điều gì) cũng rất tự nhiên. Đáp án: <b>F</b> (possibility).`,
+                opts: {
+                    F: `Đúng: "believe in the possibility of restoring…".`,
+                    A: `Sai: "natural evolution" không liên quan; câu nói về việc con người chủ động khôi phục loài.`,
+                    B: `Sai: "imagination" đã dùng ở câu 36, và "believe in the imagination of restoring" không có nghĩa.`
+                },
+                tip: `Đây là câu cần suy luận từ ý cả đoạn, không có từ đồng nghĩa trực tiếp. Hãy thử ghép từng phương án vào câu để kiểm tra cả ngữ pháp lẫn nghĩa.` },
+            40: { kw: `our generation <b>refuses to accept</b> ___`, loc: `Đoạn 9, câu 3`,
+                quote: `<b>Just as we now no longer tolerate extinction</b>, in the future we may no longer accept a mainland devoid of the biological wonders of our past…`,
+                vi: `"our generation" ứng với "we now" (chúng ta bây giờ). "refuses to accept" = "no longer tolerate" (không còn chấp nhận). Điều không chấp nhận là "extinction" (sự tuyệt chủng). Cấu trúc "in the same way that" trong tóm tắt ứng với "Just as" trong bài. Đáp án: <b>H</b> (extinction).`,
+                tip: `Đối chiếu với đoạn 3: thời Gunther, người ta coi tuyệt chủng là chuyện tự nhiên; thời nay thì không chấp nhận nữa. Đây là sự thay đổi quan điểm mà bài muốn nhấn mạnh.` }
+        }
+    };
+
+    // ================== ENGINE ==================
+    const NUMS = [];
+    const blockOf = {};
+    TEST.blocks.forEach(b => {
+        const ns = (b.type === 'notes' || b.type === 'dragnotes') ? b.gaps : b.type === 'multi' ? b.nums : b.items.map(i => i.n);
+        ns.forEach(n => { NUMS.push(n); blockOf[n] = b; });
+    });
+    NUMS.sort((a, b) => a - b);
+    const TOTAL = NUMS.length;
+
+    const emptyUser = () => { const u = {}; NUMS.forEach(n => u[n] = ""); return u; };
+    let user = emptyUser();
+    let submitted = false;
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const isGap = n => blockOf[n].type === 'notes';
+    const norm = s => s.trim().toLowerCase().replace(/\s+/g, ' ');
+
+    function isCorrect(n) {
+        const v = user[n];
+        if (!v) return false;
+        if (blockOf[n].type === 'multi') return blockOf[n].correct.includes(v);
+        const a = TEST.answers[n];
+        return Array.isArray(a) ? a.map(norm).includes(norm(v)) : v === a;
+    }
+    function label(n, v) {
+        const b = blockOf[n];
+        if (!v) return '(bỏ trống)';
+        return b.labels && b.labels[v] ? `${esc(v)} (${b.labels[v]})` : esc(v);
+    }
+    const correctVal = n => Array.isArray(TEST.answers[n]) ? TEST.answers[n][0] : TEST.answers[n];
+
+    function gap(n) {
+        return `<input type="text" class="gap" id="inp-${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user[n])}" ${submitted ? 'disabled' : ''}>`;
+    }
+
+    function expHtml(n) {
+        const e = TEST.exp[n], ok = isCorrect(n);
+        let h = `<div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${label(n, user[n])}</u> | Đáp án: <u>${label(n, correctVal(n))}</u></div>`;
+        if (e.kw) h += `<p><b>🔑 Từ khóa:</b> ${e.kw}</p>`;
+        h += `<p><b>📍 Vị trí:</b> ${e.loc}</p><div class="quote">${e.quote}</div><p><b>📖 Giải thích:</b> ${e.vi}</p>`;
+        if (e.opts) h += `<p><b>Phân tích từng phương án:</b></p><ul class="opt-list">${Object.entries(e.opts).map(([L, w]) => `<li>${L === correctVal(n) ? '✅' : '❌'} <b>${L}</b>: ${w}</li>`).join('')}</ul>`;
+        if (e.tip) h += `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>`;
+        return h;
+    }
+
+    function multiExp(b, sel, cnt) {
+        const e = TEST.exp[b.nums[0]];
+        let h = `<div class="verdict">${cnt === b.correct.length ? '✓ Đúng' : cnt ? '◐ Đúng một phần' : '✗ Sai'} | Câu ${b.nums[0]}–${b.nums[b.nums.length - 1]}: Bạn chọn: <u>${sel.length ? sel.slice().sort().join(', ') : '(bỏ trống)'}</u> | Đáp án: <u>${b.correct.join(', ')}</u> (đúng ${cnt}/${b.correct.length})</div>`;
+        if (e.kw) h += `<p><b>🔑 Từ khóa:</b> ${e.kw}</p>`;
+        if (e.loc) h += `<p><b>📍 Vị trí:</b> ${e.loc}</p>`;
+        if (e.quote) h += `<div class="quote">${e.quote}</div>`;
+        if (e.vi) h += `<p><b>📖 Giải thích:</b> ${e.vi}</p>`;
+        if (e.opts) h += `<p><b>Phân tích từng phương án:</b></p><ul class="opt-list">${Object.entries(e.opts).map(([L, w]) => `<li>${b.correct.includes(L) ? '✅' : '❌'} <b>${L}</b>: ${w}</li>`).join('')}</ul>`;
+        if (e.tip) h += `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>`;
+        return h;
+    }
+
+    let dnPick = null;
+    function rerenderKeep() {
+        const qp = document.getElementById('quizPanel'), y = qp.scrollTop;
+        renderQuiz(); qp.scrollTop = y;
+    }
+
+    function renderBlock(b) {
+        const dis = submitted ? 'disabled' : '';
+        let h = `<div class="q-block"><h2>${b.title}</h2><div class="q-instr">${b.instr}</div>`;
+        if (b.type === 'radio') {
+            if (b.prompt) h += `<div class="mc-question">${b.prompt}</div>`;
+            for (const it of b.items) {
+                const opts = it.options || b.options;
+                h += `<div class="tf-item" id="q-${it.n}">
+                    <div class="tf-stmt"><b>${it.n}</b>${it.text}</div>
+                    <div class="tf-options">
+                        ${opts.map(o => `<label data-val="${o.v}"><input type="radio" name="q${it.n}" value="${o.v}" ${user[it.n] === o.v ? 'checked' : ''} ${dis}> ${o.label}</label>`).join('')}
+                    </div>
+                    <div class="exp" id="exp-${it.n}"></div>
+                </div>`;
+            }
+        } else if (b.type === 'notes') {
+            h += `<div class="notes-box">${b.html.replace(/\{\{(\d+)\}\}/g, (m, n) => `<span id="q-${n}">${gap(+n)}</span>`)}</div>`;
+            h += `<div class="notes-exp-title">Giải thích chi tiết câu ${b.gaps[0]}–${b.gaps[b.gaps.length - 1]}</div>`;
+            h += b.gaps.map(n => `<div class="exp" id="exp-${n}"></div>`).join('');
+        } else if (b.type === 'multi') {
+            const chosen = b.nums.map(k => user[k]).filter(Boolean);
+            h += `<div class="tf-item" id="q-${b.nums[0]}"><span id="q-${b.nums[1]}"></span>
+                <div class="tf-stmt">${b.question}</div>
+                <div class="tf-options multi-opts">
+                    ${b.options.map(o => `<label data-val="${o.v}"><input type="checkbox" name="m${b.nums[0]}" value="${o.v}" ${chosen.includes(o.v) ? 'checked' : ''} ${dis}><b>${o.v}</b><span>${o.label}</span></label>`).join('')}
+                </div>
+                <div class="exp" id="exp-${b.nums[0]}"></div>
+            </div>`;
+        } else if (b.type === 'dragnotes') {
+            const used = b.gaps.map(k => user[k]).filter(Boolean);
+            const lab = v => b.options.find(o => o.v === v).label;
+            h += `<div class="notes-box">${b.html.replace(/\{\{(\d+)\}\}/g, (m, n) => {
+                const v = user[+n];
+                return `<span class="dz ${v ? 'filled' : ''}" id="q-${n}" data-n="${n}" title="${v ? 'Bấm để xóa' : ''}">${v ? `<b>${v}</b>&nbsp;${lab(v)}` : `<b>${n}</b>`}</span>`;
+            })}</div>`;
+            h += `<div class="list-box dn-list">${b.options.map(o => `<span class="dn-chip ${used.includes(o.v) ? 'used' : ''}" draggable="${!submitted}" data-v="${o.v}"><b>${o.v}</b>&nbsp;${o.label}</span>`).join('')}</div>`;
+            h += `<div class="notes-exp-title">Giải thích chi tiết câu ${b.gaps[0]}–${b.gaps[b.gaps.length - 1]}</div>`;
+            h += b.gaps.map(n => `<div class="exp" id="exp-${n}"></div>`).join('');
+        } else if (b.type === 'grid') {
+            h += `<table class="grid-tbl"><thead><tr><th></th>${b.options.map(o => `<th>${o}</th>`).join('')}</tr></thead><tbody>`;
+            for (const it of b.items) {
+                h += `<tr id="q-${it.n}"><td class="grid-q"><b>${it.n}</b> ${it.text}</td>${b.options.map(o => `<td><label data-val="${o}" title="${o}"><input type="radio" name="q${it.n}" value="${o}" aria-label="${it.n} ${o}" ${user[it.n] === o ? 'checked' : ''} ${dis}></label></td>`).join('')}</tr>`;
+            }
+            h += `</tbody></table><div class="notes-exp-title">Giải thích chi tiết câu ${b.items[0].n}–${b.items[b.items.length - 1].n}</div>`;
+            h += b.items.map(it => `<div class="exp" id="exp-${it.n}"></div>`).join('');
+        } else if (b.type === 'select') {
+            if (b.listHtml) h += `<div class="list-box">${b.listHtml}</div>`;
+            for (const it of b.items) {
+                h += `<div class="sel-item" id="q-${it.n}">
+                    <div class="sel-row"><b>${it.n}</b><span>${it.text}</span>
+                        <select id="sel-${it.n}" aria-label="Question ${it.n}" ${dis}>
+                            <option value=""></option>
+                            ${b.options.map(o => `<option value="${o}" ${user[it.n] === o ? 'selected' : ''}>${o}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="exp" id="exp-${it.n}"></div>
+                </div>`;
+            }
+        }
+        return h + `</div>`;
+    }
+
+    function renderQuiz() {
+        document.getElementById('quiz-container').innerHTML =
+            TEST.blocks.map(renderBlock).join('') +
+            `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${submitted ? 'disabled' : ''}>Nộp bài và xem giải thích</button>`;
+
+        NUMS.forEach(n => {
+            const b = blockOf[n];
+            if (b.type === 'notes') {
+                document.getElementById(`inp-${n}`).addEventListener('input', e => { user[n] = e.target.value.trim(); updateNav(); });
+            } else if (b.type === 'dragnotes') {
+                if (n !== b.gaps[0] || submitted) return;
+                const put = (k, v) => { b.gaps.forEach(g => { if (user[g] === v) user[g] = ""; }); user[k] = v; dnPick = null; rerenderKeep(); };
+                const blk = document.getElementById(`q-${b.gaps[0]}`).closest('.q-block');
+                blk.querySelectorAll('.dn-chip').forEach(c => {
+                    c.addEventListener('dragstart', ev => { ev.dataTransfer.setData('text/plain', c.dataset.v); c.classList.add('dragging'); });
+                    c.addEventListener('dragend', () => c.classList.remove('dragging'));
+                    c.addEventListener('click', () => { dnPick = dnPick === c.dataset.v ? null : c.dataset.v; blk.querySelectorAll('.dn-chip').forEach(x => x.classList.toggle('picked', x.dataset.v === dnPick)); });
+                });
+                b.gaps.forEach(k => {
+                    const z = document.getElementById(`q-${k}`);
+                    z.addEventListener('dragover', ev => { ev.preventDefault(); z.classList.add('over'); });
+                    z.addEventListener('dragleave', () => z.classList.remove('over'));
+                    z.addEventListener('drop', ev => { ev.preventDefault(); const v = ev.dataTransfer.getData('text/plain'); if (v) put(k, v); });
+                    z.addEventListener('click', () => { if (dnPick) put(k, dnPick); else if (user[k]) { user[k] = ""; rerenderKeep(); } });
+                });
+            } else if (b.type === 'multi') {
+                if (n !== b.nums[0]) return;
+                const boxes = [...document.querySelectorAll(`input[name="m${n}"]`)];
+                boxes.forEach(cb => cb.addEventListener('change', () => {
+                    let sel = boxes.filter(c => c.checked).map(c => c.value);
+                    if (sel.length > b.nums.length) { cb.checked = false; sel = sel.filter(v => v !== cb.value); }
+                    b.nums.forEach((k, i) => user[k] = sel[i] || "");
+                    updateNav();
+                }));
+            } else if (b.type === 'select') {
+                document.getElementById(`sel-${n}`).addEventListener('change', e => { user[n] = e.target.value; updateNav(); });
+            } else {
+                document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                    if (e.target.checked) user[n] = e.target.value;
+                    updateNav();
+                }));
+            }
+        });
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        nav.innerHTML = `<span>Part ${TEST.part}</span>` + NUMS.map(n => `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`).join('');
+        nav.querySelectorAll('.nav-num').forEach(btn => btn.addEventListener('click', () => {
+            const n = +btn.dataset.q;
+            const el = document.getElementById(`q-${n}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const inp = document.getElementById(`inp-${n}`) || document.getElementById(`sel-${n}`);
+            if (inp && !submitted) setTimeout(() => inp.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        NUMS.forEach(n => {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (user[n]) b.classList.add('answered');
+        });
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const blanks = NUMS.filter(n => !user[n]).length;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        TEST.blocks.filter(b => b.type === 'multi').forEach(b => {
+            const sel = b.nums.map(k => user[k]).filter(Boolean);
+            const hits = sel.filter(v => b.correct.includes(v)), miss = sel.filter(v => !b.correct.includes(v));
+            const ordered = [...hits, ...miss];
+            b.nums.forEach((k, i) => user[k] = ordered[i] || "");
+        });
+        NUMS.forEach(n => {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const mb = blockOf[n];
+            if (mb.type === 'multi') {
+                if (n !== mb.nums[0]) return;
+                const sel = mb.nums.map(k => user[k]).filter(Boolean);
+                const cnt = sel.filter(v => mb.correct.includes(v)).length;
+                const box = document.getElementById(`exp-${n}`);
+                box.innerHTML = multiExp(mb, sel, cnt);
+                box.className = `exp show ${cnt === mb.correct.length ? 'ok' : 'bad'}`;
+                document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                    if (mb.correct.includes(l.dataset.val)) l.classList.add('is-correct');
+                    else if (sel.includes(l.dataset.val)) l.classList.add('is-wrong');
+                });
+                return;
+            }
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            const t = blockOf[n].type;
+            if (t === 'notes') document.getElementById(`inp-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            else if (t === 'dragnotes') document.getElementById(`q-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            else if (t === 'select') document.getElementById(`sel-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            else document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                if (l.dataset.val === correctVal(n)) l.classList.add('is-correct');
+                else if (l.dataset.val === user[n]) l.classList.add('is-wrong');
+            });
+        });
+        document.querySelectorAll('.notes-exp-title').forEach(x => x.classList.add('show'));
+        document.querySelectorAll('.quiz-panel input, .quiz-panel select').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / ${TOTAL}`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/${TOTAL} câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = `0 / ${TOTAL}`;
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar, .tr-btn, .legend')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+
+
+    // ---------- TỪ VỰNG ----------
+    const vocabulary = [
+        {"w": "firmly embedded", "lvl": "c1", "ipa": "/ˈfɜːm.li ɪmˈbed.ɪd/", "en": "fixed deeply and securely in something", "vn": "ăn sâu, gắn chặt", "syn": "deeply rooted, ingrained"},
+        {"w": "psyche", "lvl": "c1", "ipa": "/ˈsaɪ.ki/", "en": "the mind, feelings and character of a person or group", "vn": "tâm thức, tâm hồn (của một dân tộc)", "syn": "mind, spirit, consciousness"},
+        {"w": "icon", "lvl": "b2", "ipa": "/ˈaɪ.kɒn/", "en": "a famous symbol of something", "vn": "biểu tượng", "syn": "symbol, emblem"},
+        {"w": "commemorate", "lvl": "c1", "ipa": "/kəˈmem.ə.reɪt/", "en": "to honour or remember someone or something publicly", "vn": "tưởng niệm, vinh danh", "syn": "honour, celebrate, mark"},
+        {"w": "affinity", "lvl": "c1", "ipa": "/əˈfɪn.ə.ti/", "en": "a natural feeling of liking or closeness", "vn": "sự gắn bó, cảm tình tự nhiên", "syn": "connection, closeness, rapport"},
+        {"w": "conservation management", "lvl": "b2", "ipa": "/ˌkɒn.səˈveɪ.ʃən ˈmæn.ɪdʒ.mənt/", "en": "organised work to protect animals, plants and nature", "vn": "công tác quản lý bảo tồn", "syn": "wildlife protection"},
+        {"w": "legacy", "lvl": "c1", "ipa": "/ˈleɡ.ə.si/", "en": "something handed down from the past", "vn": "di sản", "syn": "heritage, inheritance"},
+        {"w": "offshore", "lvl": "b2", "ipa": "/ˌɒfˈʃɔːr/", "en": "in the sea, at a distance from the coast", "vn": "ngoài khơi", "syn": "coastal, out at sea"},
+        {"w": "naturalist", "lvl": "c1", "ipa": "/ˈnætʃ.ər.əl.ɪst/", "en": "a person who studies plants and animals", "vn": "nhà tự nhiên học", "syn": "biologist, natural scientist"},
+        {"w": "disregard", "lvl": "c1", "ipa": "/ˌdɪs.rɪˈɡɑːd/", "en": "to pay no attention to", "vn": "phớt lờ, không chú ý", "syn": "ignore, overlook, neglect"},
+        {"w": "improbable", "lvl": "c1", "ipa": "/ɪmˈprɒb.ə.bəl/", "en": "not likely to be true or to happen", "vn": "khó có khả năng, khó tin", "syn": "unlikely, doubtful"},
+        {"w": "specimen", "lvl": "c1", "ipa": "/ˈspes.ə.mɪn/", "en": "an animal or plant used as an example for study", "vn": "mẫu vật", "syn": "sample, example"},
+        {"w": "classify", "lvl": "b2", "ipa": "/ˈklæs.ɪ.faɪ/", "en": "to put into a group according to type", "vn": "phân loại", "syn": "categorise, group"},
+        {"w": "anatomy", "lvl": "c1", "ipa": "/əˈnæt.ə.mi/", "en": "the physical structure of an animal or plant", "vn": "cấu tạo cơ thể, giải phẫu", "syn": "structure, physiology"},
+        {"w": "zoological", "lvl": "c1", "ipa": "/ˌzuː.əˈlɒdʒ.ɪ.kəl/", "en": "relating to the scientific study of animals", "vn": "thuộc động vật học", "syn": "animal-related"},
+        {"w": "in passing", "lvl": "c1", "ipa": "/ɪn ˈpɑː.sɪŋ/", "en": "mentioned briefly while talking about something else", "vn": "nhắc qua, tiện thể", "syn": "incidentally, briefly"},
+        {"w": "extinct", "lvl": "b2", "ipa": "/ɪkˈstɪŋkt/", "en": "no longer existing", "vn": "tuyệt chủng", "syn": "died out, vanished"},
+        {"w": "striking", "lvl": "b2", "ipa": "/ˈstraɪ.kɪŋ/", "en": "very noticeable or surprising", "vn": "đáng chú ý, nổi bật", "syn": "remarkable, notable"},
+        {"w": "demise", "lvl": "c2", "ipa": "/dɪˈmaɪz/", "en": "the end or death of something", "vn": "sự diệt vong, sự kết thúc", "syn": "death, end, disappearance"},
+        {"w": "contemporary", "lvl": "c1", "ipa": "/kənˈtem.pər.ər.i/", "en": "people living or working at the same time", "vn": "người cùng thời", "syn": "peers"},
+        {"w": "predator", "lvl": "b2", "ipa": "/ˈpred.ə.tər/", "en": "an animal that hunts and eats other animals", "vn": "động vật săn mồi, kẻ săn mồi", "syn": "hunter"},
+        {"w": "appetite", "lvl": "b2", "ipa": "/ˈæp.ɪ.taɪt/", "en": "a desire for food", "vn": "sự thèm ăn", "syn": "hunger, taste for"},
+        {"w": "settler", "lvl": "b2", "ipa": "/ˈset.lər/", "en": "a person who goes to live in a new country", "vn": "người đến định cư", "syn": "colonist, immigrant"},
+        {"w": "distinction", "lvl": "c1", "ipa": "/dɪˈstɪŋk.ʃən/", "en": "a difference between similar things", "vn": "sự khác biệt, sự phân biệt", "syn": "difference, contrast"},
+        {"w": "thrive", "lvl": "c1", "ipa": "/θraɪv/", "en": "to grow or develop very well", "vn": "phát triển mạnh, sinh sôi", "syn": "flourish, prosper"},
+        {"w": "decline", "lvl": "b2", "ipa": "/dɪˈklaɪn/", "en": "to become smaller in number", "vn": "suy giảm", "syn": "decrease, fall, shrink"},
+        {"w": "coexist", "lvl": "c1", "ipa": "/ˌkəʊ.ɪɡˈzɪst/", "en": "to live together in the same place", "vn": "cùng tồn tại, chung sống", "syn": "live together, cohabit"},
+        {"w": "document", "lvl": "b2", "ipa": "/ˈdɒk.jə.ment/", "en": "to record the details of something", "vn": "ghi chép, ghi nhận lại", "syn": "record, report"},
+        {"w": "presumably", "lvl": "c1", "ipa": "/prɪˈzjuː.mə.bli/", "en": "used to say what you think is probably true", "vn": "có lẽ, chắc là", "syn": "probably, supposedly"},
+        {"w": "exterminate", "lvl": "c1", "ipa": "/ɪkˈstɜː.mɪ.neɪt/", "en": "to kill a whole group of animals", "vn": "tiêu diệt, tận diệt", "syn": "wipe out, eradicate"},
+        {"w": "inhabitant", "lvl": "b2", "ipa": "/ɪnˈhæb.ɪ.tənt/", "en": "a person or animal that lives in a place", "vn": "cư dân", "syn": "resident, occupant"},
+        {"w": "hypothesis", "lvl": "c1", "ipa": "/haɪˈpɒθ.ə.sɪs/", "en": "an idea that has not yet been proved", "vn": "giả thuyết", "syn": "theory, assumption"},
+        {"w": "accumulate", "lvl": "c1", "ipa": "/əˈkjuː.mjə.leɪt/", "en": "to gradually increase in amount", "vn": "tích lũy, tăng dần", "syn": "build up, gather"},
+        {"w": "eradication", "lvl": "c1", "ipa": "/ɪˌræd.ɪˈkeɪ.ʃən/", "en": "the complete destruction of something", "vn": "sự diệt trừ tận gốc", "syn": "elimination, removal"},
+        {"w": "virtually", "lvl": "b2", "ipa": "/ˈvɜː.tʃu.ə.li/", "en": "almost completely", "vn": "gần như", "syn": "nearly, practically"},
+        {"w": "routine", "lvl": "b2", "ipa": "/ruːˈtiːn/", "en": "normal and regularly done", "vn": "thông thường, thường lệ", "syn": "standard, normal"},
+        {"w": "accrue", "lvl": "c2", "ipa": "/əˈkruː/", "en": "to increase gradually over time", "vn": "tích tụ, dồn lại", "syn": "build up, collect"},
+        {"w": "sanctuary", "lvl": "c1", "ipa": "/ˈsæŋk.tʃu.ə.ri/", "en": "a protected place where animals can live safely", "vn": "khu bảo tồn, nơi trú ẩn", "syn": "refuge, reserve, haven"},
+        {"w": "reverse", "lvl": "b2", "ipa": "/rɪˈvɜːs/", "en": "to change something to the opposite direction", "vn": "đảo ngược", "syn": "turn around, overturn"},
+        {"w": "liberate", "lvl": "c1", "ipa": "/ˈlɪb.ər.eɪt/", "en": "to set free", "vn": "giải phóng", "syn": "free, release"},
+        {"w": "visionary", "lvl": "c1", "ipa": "/ˈvɪʒ.ən.ər.i/", "en": "having bold, imaginative ideas about the future", "vn": "có tầm nhìn xa", "syn": "far-sighted, imaginative"},
+        {"w": "surrogate", "lvl": "c2", "ipa": "/ˈsʌr.ə.ɡət/", "en": "a substitute that takes the place of something", "vn": "thay thế, đóng vai trò thay cho", "syn": "substitute, replacement"},
+        {"w": "fauna", "lvl": "c1", "ipa": "/ˈfɔː.nə/", "en": "all the animals living in a particular area", "vn": "hệ động vật", "syn": "wildlife, animal life"},
+        {"w": "aquatic", "lvl": "c1", "ipa": "/əˈkwæt.ɪk/", "en": "living in or relating to water", "vn": "thuộc về nước, thủy sinh", "syn": "water-based, marine"},
+        {"w": "indigenous", "lvl": "c1", "ipa": "/ɪnˈdɪdʒ.ɪ.nəs/", "en": "naturally existing in a place; native", "vn": "bản địa", "syn": "native, original, local"},
+        {"w": "doubtless", "lvl": "c1", "ipa": "/ˈdaʊt.ləs/", "en": "very probably; certainly", "vn": "chắc chắn, hẳn là", "syn": "certainly, surely"},
+        {"w": "illuminate", "lvl": "c1", "ipa": "/ɪˈluː.mɪ.neɪt/", "en": "to explain or make something clearer", "vn": "làm sáng tỏ", "syn": "clarify, shed light on"},
+        {"w": "tolerate", "lvl": "b2", "ipa": "/ˈtɒl.ər.eɪt/", "en": "to accept something you do not like", "vn": "chấp nhận, dung thứ", "syn": "accept, put up with"},
+        {"w": "devoid of", "lvl": "c1", "ipa": "/dɪˈvɔɪd əv/", "en": "completely without something", "vn": "hoàn toàn không có", "syn": "lacking, without"},
+        {"w": "reptile", "lvl": "b2", "ipa": "/ˈrep.taɪl/", "en": "a cold-blooded animal with scales, e.g. a snake or lizard", "vn": "loài bò sát", "syn": "lizard, cold-blooded animal"},
+        {"w": "odd", "lvl": "b2", "ipa": "/ɒd/", "en": "strange or unusual", "vn": "kỳ lạ, khác thường", "syn": "strange, unusual, peculiar"},
+        {"w": "relatively", "lvl": "b2", "ipa": "/ˈrel.ə.tɪv.li/", "en": "quite, when compared with other things", "vn": "tương đối", "syn": "comparatively, fairly"},
+        {"w": "settle", "lvl": "b2", "ipa": "/ˈset.əl/", "en": "to go and live permanently in a new place", "vn": "định cư", "syn": "establish oneself, colonise"},
+        {"w": "permanent", "lvl": "b2", "ipa": "/ˈpɜː.mə.nənt/", "en": "lasting for a long time or for ever", "vn": "lâu dài, vĩnh viễn", "syn": "lasting, long-term, enduring"},
+        {"w": "in favour of", "lvl": "b2", "ipa": "/ɪn ˈfeɪ.vər əv/", "en": "in support of", "vn": "ủng hộ, có lợi cho", "syn": "supporting, backing"},
+        {"w": "enormous", "lvl": "b2", "ipa": "/ɪˈnɔː.məs/", "en": "extremely large", "vn": "to lớn, khổng lồ", "syn": "huge, immense, vast"},
+        {"w": "fraction", "lvl": "c1", "ipa": "/ˈfræk.ʃən/", "en": "a very small part of something", "vn": "một phần nhỏ", "syn": "small part, portion"},
+        {"w": "non-mammalian", "lvl": "c1", "ipa": "/ˌnɒn.məˈmeɪ.li.ən/", "en": "not belonging to the group of mammals", "vn": "không thuộc lớp thú (động vật có vú)", "syn": "not mammal"},
+        {"w": "pest", "lvl": "b2", "ipa": "/pest/", "en": "an animal or insect that harms plants, food or other animals", "vn": "loài gây hại", "syn": "nuisance species, vermin"},
+        {"w": "trout", "lvl": "b2", "ipa": "/traʊt/", "en": "a fish that lives in rivers and lakes", "vn": "cá hồi suối (cá trout)", "syn": "freshwater fish"},
+        {"w": "fiercely", "lvl": "c1", "ipa": "/ˈfɪəs.li/", "en": "in a very strong or intense way", "vn": "một cách gay gắt, quyết liệt", "syn": "intensely, strongly, vigorously"},
+        {"w": "wonder", "lvl": "b2", "ipa": "/ˈwʌn.dər/", "en": "something that causes great surprise and admiration", "vn": "kỳ quan, điều kỳ diệu", "syn": "marvel, miracle"}
+    ];
+    document.getElementById("vocab-table-body").innerHTML = vocabulary.map(item =>
+        `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b><span class="level-badge" style="background:var(--${item.lvl}-color)">${item.lvl.toUpperCase()}</span></td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b><br><span style="color:#555">${item.en}</span></td><td>${item.syn}</td></tr>`
+    ).join('');
+
+    let activeTooltip = null, hideTimeout = null;
+    function showTooltip(ev) {
+        const target = ev.currentTarget;
+        const e = vocabulary.find(v => v.w === target.dataset.word);
+        if (!e || hlMenu.style.display === 'block') return;
+        clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = `<b>${e.w} (${e.lvl.toUpperCase()})</b><i>${e.ipa}</i><br>🇬🇧 ${e.en}<br>🇻🇳 ${e.vn}<div class="synonym">🔁 Synonyms: ${e.syn}</div>`;
+        document.body.appendChild(div);
+        const r = target.getBoundingClientRect(), t = div.getBoundingClientRect();
+        let top = r.top - t.height - 10, left = r.left + r.width / 2 - t.width / 2;
+        if (top < 10) top = r.bottom + 10;
+        left = Math.max(10, Math.min(left, innerWidth - t.width - 10));
+        div.style.top = top + 'px'; div.style.left = left + 'px';
+        activeTooltip = div;
+    }
+    function hideTooltip() {
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 120);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', () => {
+            if (!getSelection().isCollapsed || !('speechSynthesis' in window)) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(el.dataset.word);
+            u.lang = 'en-GB';
+            speechSynthesis.speak(u);
+        });
+    });
+
+    // ---------- BẢN DỊCH TIẾNG VIỆT ----------
+    const trWraps = [...document.querySelectorAll('.tr-wrap')];
+    const trAll = document.getElementById('trAll');
+    const syncTrAll = () => { trAll.textContent = trWraps.every(w => w.classList.contains('open')) ? '🇻🇳 Ẩn tất cả bản dịch' : '🇻🇳 Hiện tất cả bản dịch'; };
+    trWraps.forEach(w => w.querySelector('.tr-btn').addEventListener('click', () => { w.classList.toggle('open'); syncTrAll(); }));
+    trAll.addEventListener('click', () => {
+        const open = !trWraps.every(w => w.classList.contains('open'));
+        trWraps.forEach(w => w.classList.toggle('open', open));
+        syncTrAll();
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
